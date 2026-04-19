@@ -1,0 +1,47 @@
+{
+  "name": "ivfind-mcp",
+  "version": "0.1.0",
+  "description": "Read-only Model Context Protocol server for ivfind.com — the IV therapy directory. Exposes search_providers, get_provider, list_services, list_cities, and list_states as MCP tools.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ivfind",
+    "iv-therapy",
+    "directory",
+    "claude",
+    "cursor",
+    "windsurf"
+  ],
+  "homepage": "https://ivfind.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seancoles/ivfind-mcp.git"
+  },
+  "license": "MIT",
+  "author": "Sean Coles",
+  "type": "module",
+  "bin": {
+    "ivfind-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"import('fs').then(fs => { const p='dist/index.js'; const s=fs.readFileSync(p,'utf8'); if(!s.startsWith('#!')) fs.writeFileSync(p,'#!/usr/bin/env node\\n'+s); fs.chmodSync(p,0o755); })\"",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3"
+  }
+}
